@@ -1,0 +1,26 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    monitor: 'observability-monitor'
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'python-app'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['python-app:5000']
+        labels:
+          app: 'python-app'
+          environment: 'development'
+
+  - job_name: 'node-app'
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['node-app:3000']
+        labels:
+          app: 'node-app'
+          environment: 'development'
